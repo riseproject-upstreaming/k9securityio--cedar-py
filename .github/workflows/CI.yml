@@ -164,46 +164,6 @@ jobs:
           pip install pytest
           pytest
 
-  macos:
-    runs-on: ${{ matrix.platform.runner }}
-    strategy:
-      matrix:
-        platform:
-          - runner: macos-15
-            target: aarch64
-          - runner: macos-15-intel
-            target: x86_64
-    steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0  # v7.0.0
-        with:
-          submodules: 'true'
-          persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
-        with:
-          python-version: 3.13
-      - name: Build wheels
-        uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b  # v1.51.0
-        with:
-          maturin-version: ${{ env.MATURIN_VERSION }}
-          rust-toolchain: ${{ env.RUST_TOOLCHAIN }}
-          target: ${{ matrix.platform.target }}
-          args: --release --locked --out dist -i ${{ env.WHEEL_PYTHONS }}
-      - name: Upload wheels
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
-        with:
-          name: wheels-macos-${{ matrix.platform.target }}
-          path: dist
-      - name: pytest
-        # disabling the PyPI index on `pip install cedarpy` to ensure we
-        # install cedarpy from the local folder
-        run: |
-          set -e
-          python3 -m venv .venv
-          source .venv/bin/activate
-          pip install cedarpy --no-index --find-links dist --force-reinstall
-          pip install pytest
-          pytest
-
   sdist:
     runs-on: ubuntu-latest
     steps:
@@ -226,7 +186,7 @@ jobs:
     name: Release
     runs-on: ubuntu-latest
     if: ${{ startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch' }}
-    needs: [linux, windows, macos, sdist]
+    needs: [linux, windows, sdist]
     # Requires a GitHub environment named "pypi-release" and a matching
     # PyPI trusted publisher configured at
     # https://pypi.org/manage/project/cedarpy/settings/publishing/
