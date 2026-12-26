@@ -83,7 +83,7 @@ jobs:
       # Keep this after the build and upload. For a version the runner lacks,
       # setup-python downloads and runs an installer and the latest pip, both
       # unpinned, and they must not run before the wheels are built.
-      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405  # v6.2.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           # The versions the test step below runs on. The wheels are built
           # with the interpreters in the manylinux image, not these.
@@ -123,7 +123,7 @@ jobs:
         with:
           submodules: 'true'
           persist-credentials: false
-      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405  # v6.2.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: 3.13
           architecture: ${{ matrix.platform.target }}
@@ -166,7 +166,7 @@ jobs:
         with:
           submodules: 'true'
           persist-credentials: false
-      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405  # v6.2.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: 3.13
       - name: Build wheels
